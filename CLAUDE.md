@@ -16,7 +16,7 @@ files directly and push.
 
 ## Page structure
 
-Every page (`index.html`, `news.html`, `publications.html`, `vlog.html`,
+Every page (`index.html`, `news.html`, `publications.html`, `blog.html`,
 `achievements.html`, `archive.html`) has an empty `<nav id="site-nav"></nav>`
 placeholder and loads the same `style.css` + `script.js`. The actual nav
 markup (links to all six pages + `#dark-mode-toggle` button) lives in one
@@ -40,17 +40,17 @@ visitor would see no nav at all.
   after the first few names. New papers: journal articles go in Articles,
   conference papers in Proceedings, newest first isn't enforced — match
   whatever order looks intentional, ask if unsure.
-- `vlog.html` — an index of short teaser `<article>` blocks (title linking
+- `blog.html` — an index of short teaser `<article>` blocks (title linking
   out, date, 2-4 sentence summary, "Read the full post →" link), not full
   post content. Overrides `.content` width inline for wider reading columns.
 - Standalone long-form posts (e.g. `eeg-pretraining.html` +
   `eeg-pretraining/` asset folder) live as their own top-level page, linked
-  from a `vlog.html` teaser, not inside `vlog.html` itself. One post so far
+  from a `blog.html` teaser, not inside `blog.html` itself. One post so far
   uses the [Distill.pub](https://distill.pub) template
   (`<page-slug>/template.v2.js`, Apache-2.0, ~300KB, bundles KaTeX/Prism/
   citation rendering) for citation-heavy posts with figures — follow that
   pattern (own subfolder for `figures/`, `references.bib`, `template.v2.js`)
-  for similar posts; a simpler post can just be a plain page like `vlog.html`
+  for similar posts; a simpler post can just be a plain page like `blog.html`
   used to be. Either way: page-local `<style>` block for one-off needs
   rather than touching the shared stylesheet (see `eeg-pretraining.html`).
   Note: Distill's bibliography XHR needs the page served over http(s) — it
