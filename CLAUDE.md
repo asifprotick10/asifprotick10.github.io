@@ -40,10 +40,22 @@ visitor would see no nav at all.
   after the first few names. New papers: journal articles go in Articles,
   conference papers in Proceedings, newest first isn't enforced — match
   whatever order looks intentional, ask if unsure.
-- `vlog.html` — long-form posts. Uses a page-local `<style>` block for
-  one-off needs (e.g. benchmark table styling) rather than touching the
-  shared stylesheet, and overrides `.content` width inline for wider reading
-  columns. Follow this pattern for post-specific styling.
+- `vlog.html` — an index of short teaser `<article>` blocks (title linking
+  out, date, 2-4 sentence summary, "Read the full post →" link), not full
+  post content. Overrides `.content` width inline for wider reading columns.
+- Standalone long-form posts (e.g. `eeg-pretraining.html` +
+  `eeg-pretraining/` asset folder) live as their own top-level page, linked
+  from a `vlog.html` teaser, not inside `vlog.html` itself. One post so far
+  uses the [Distill.pub](https://distill.pub) template
+  (`<page-slug>/template.v2.js`, Apache-2.0, ~300KB, bundles KaTeX/Prism/
+  citation rendering) for citation-heavy posts with figures — follow that
+  pattern (own subfolder for `figures/`, `references.bib`, `template.v2.js`)
+  for similar posts; a simpler post can just be a plain page like `vlog.html`
+  used to be. Either way: page-local `<style>` block for one-off needs
+  rather than touching the shared stylesheet (see `eeg-pretraining.html`).
+  Note: Distill's bibliography XHR needs the page served over http(s) — it
+  will show a CORS error if opened directly via `file://`; this is only a
+  local-preview artifact and works fine once pushed to GitHub Pages.
 - `achievements.html` — `<article class="left-align">` blocks: `<h2>` title,
   location `<p>`, bullet list.
 - `archive.html` — photo gallery, `.gallery` / `.gallery-item` grid.
@@ -61,6 +73,10 @@ visitor would see no nav at all.
   automatically to any page that includes the shared nav + script.
 - Dark mode is the default; `body.light-mode` overrides. Toggle state
   persists via `localStorage` (`script.js`).
+- `article a` is styled with `--accent` so in-body links don't fall back to
+  browser-default blue against the dark theme. Pages with their own
+  "paper"-style background (like the Distill post) should keep overriding
+  link color locally instead, since the accent may not read well there.
 
 The footer works the same way: each page has an empty
 `<footer id="site-footer"></footer>`, and `script.js` injects
