@@ -43,19 +43,26 @@ visitor would see no nav at all.
 - `blog.html` — an index of short teaser `<article>` blocks (title linking
   out, date, 2-4 sentence summary, "Read the full post →" link), not full
   post content. Overrides `.content` width inline for wider reading columns.
-- Standalone long-form posts (e.g. `eeg-pretraining.html` +
-  `eeg-pretraining/` asset folder) live as their own top-level page, linked
-  from a `blog.html` teaser, not inside `blog.html` itself. One post so far
-  uses the [Distill.pub](https://distill.pub) template
-  (`<page-slug>/template.v2.js`, Apache-2.0, ~300KB, bundles KaTeX/Prism/
-  citation rendering) for citation-heavy posts with figures — follow that
-  pattern (own subfolder for `figures/`, `references.bib`, `template.v2.js`)
-  for similar posts; a simpler post can just be a plain page like `blog.html`
-  used to be. Either way: page-local `<style>` block for one-off needs
-  rather than touching the shared stylesheet (see `eeg-pretraining.html`).
-  Note: Distill's bibliography XHR needs the page served over http(s) — it
-  will show a CORS error if opened directly via `file://`; this is only a
-  local-preview artifact and works fine once pushed to GitHub Pages.
+- Standalone long-form posts live as their own top-level page (e.g. a
+  Distill.pub-template post: `<page-slug>.html` + `<page-slug>/` folder with
+  `figures/`, `references.bib`, `template.v2.js` — Apache-2.0, ~300KB,
+  bundles KaTeX/Prism/citation rendering; a simpler post can just be a plain
+  page like `blog.html` used to be), linked from a `blog.html` teaser, not
+  inside `blog.html` itself. Page-local `<style>` block for one-off needs
+  rather than touching the shared stylesheet. Note: Distill's bibliography
+  XHR needs the page served over http(s) — it shows a CORS error if opened
+  directly via `file://`; that's only a local-preview artifact and works
+  fine once pushed to GitHub Pages.
+- **Posts under anonymous review**: a post pending double-blind review (e.g.
+  a conference blogposts track) must not be live or linked — being unlisted
+  from `blog.html` isn't enough, since the GitHub repo is public (free-plan
+  GitHub Pages requires that), so the page would still be reachable at its
+  direct URL and visible in commit history either way. Pull the page and
+  its asset folder out of the repo entirely (`git rm`) and keep a local-only
+  copy in `private-drafts/` (gitignored, see `.gitignore`) to restore from
+  once review concludes. The commented-out teaser stays in `blog.html` as a
+  placeholder/reminder in the meantime. This does *not* scrub prior commits
+  that already added the content — ask before rewriting git history.
 - `achievements.html` — `<article class="left-align">` blocks: `<h2>` title,
   location `<p>`, bullet list.
 - `archive.html` — photo gallery, `.gallery` / `.gallery-item` grid.
